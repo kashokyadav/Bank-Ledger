@@ -799,7 +799,7 @@ function UserTransactions() {
 
                                                 {/* AMOUNT */}
                                                 <p
-                                                    className={`shrink-0 text-sm font-bold sm:text-base ${typeClasses.amount}`}
+                                                    className={`shrink-0 whitespace-nowrap text-sm font-bold sm:text-base ${typeClasses.amount}`}
                                                 >
 
                                                     {type === "CREDIT"
@@ -999,7 +999,7 @@ function UserTransactions() {
                                             <div>
 
                                                 <p
-                                                    className={`text-sm font-bold ${typeClasses.amount}`}
+                                                    className={`break-all text-sm font-bold ${typeClasses.amount}`}
                                                 >
 
                                                     {type === "CREDIT"

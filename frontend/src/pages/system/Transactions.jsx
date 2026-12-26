@@ -1,9 +1,11 @@
+import ComingSoon from "../../components/system/ComingSoon"
+
 function Transactions() {
     return (
-        <div>
-            <h1>All Transactions</h1>
-            <p>All system transactions will appear here.</p>
-        </div>
+        <ComingSoon
+            title="Transactions"
+            description="Transaction administration."
+        />
     )
 }
 

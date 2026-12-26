@@ -306,7 +306,7 @@ function Profile() {
             <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:rounded-3xl">
 
                 {/* Profile banner */}
-                <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-700 px-5 py-7 text-white sm:px-7 sm:py-9">
+                <div className="relative overflow-hidden bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 px-5 py-7 text-white sm:px-7 sm:py-9">
 
                     {/* Decorative background circle */}
                     <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10" />
@@ -754,7 +754,7 @@ function Profile() {
                                                 ACCOUNT CARD HEADER
                                             ================================= */}
 
-                                            <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-700 p-5 text-white sm:p-6">
+                                            <div className="relative overflow-hidden bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 p-5 text-white sm:p-6">
 
                                                 {/* Decorative circle */}
                                                 <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-white/10" />

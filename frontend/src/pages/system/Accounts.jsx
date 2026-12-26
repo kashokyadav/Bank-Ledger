@@ -1,9 +1,11 @@
+import ComingSoon from "../../components/system/ComingSoon"
+
 function Accounts() {
     return (
-        <div>
-            <h1>All Accounts</h1>
-            <p>All accounts will appear here.</p>
-        </div>
+        <ComingSoon
+            title="Accounts"
+            description="Account administration."
+        />
     )
 }
 

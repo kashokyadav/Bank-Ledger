@@ -478,7 +478,7 @@ function SendMoneyForm() {
                 {/* RECIPIENT HEADER */}
                 {/* ================================= */}
 
-                <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-700 p-5 text-white sm:p-8">
+                <div className="relative overflow-hidden bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 p-5 text-white sm:p-8">
 
                     {/* DECORATIVE CIRCLE */}
                     <div className="absolute -right-16 -top-16 h-44 w-44 rounded-full bg-white/10" />

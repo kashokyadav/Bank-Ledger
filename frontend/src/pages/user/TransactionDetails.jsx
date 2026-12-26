@@ -615,7 +615,7 @@ function TransactionDetails() {
             <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sm:rounded-3xl">
 
                 {/* Hero header */}
-                <div className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-700 px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-10 lg:py-12">
+                <div className="relative overflow-hidden bg-gradient-to-br from-blue-800 via-blue-700 to-blue-600 px-5 py-8 text-white sm:px-8 sm:py-10 lg:px-10 lg:py-12">
 
                     {/* Decorative background circle */}
                     <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10" />

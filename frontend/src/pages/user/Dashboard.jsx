@@ -525,9 +525,9 @@ function Dashboard() {
                     border
                     border-blue-900/30
                     bg-gradient-to-br
-                    from-slate-950
-                    via-blue-950
-                    to-blue-700
+                    from-blue-800
+                    via-blue-700
+                    to-blue-600
                     p-5
                     text-white
                     shadow-lg
@@ -1057,7 +1057,6 @@ function Dashboard() {
                 <div
                     className="
                         group
-                        col-span-2
                         rounded-xl
                         border
                         border-slate-200
@@ -1067,7 +1066,6 @@ function Dashboard() {
                         transition-shadow
                         duration-200
                         hover:shadow-md
-                        sm:col-span-1
                         sm:rounded-2xl
                         sm:p-5
                     "

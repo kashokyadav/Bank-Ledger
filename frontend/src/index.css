@@ -1,98 +1,169 @@
 /* =========================================================
-   BANK LEDGER - GLOBAL STYLES
-   Phase 1: Production UI / UX
+   BANK LEDGER - GLOBAL STYLES & DESIGN TOKENS
+   Light-blue / green / white fintech identity.
    ========================================================= */
 
 @import "tailwindcss";
 
 /* =========================================================
-   1. GLOBAL RESET
-   Removes browser default spacing and makes sizing predictable.
+   1. DESIGN TOKENS (Tailwind v4 theme)
+   The existing pages are built from Tailwind's slate / blue /
+   emerald / red palettes. Re-pointing those palettes at the Bank
+   Ledger scale re-themes every screen consistently, with no
+   markup or logic changes.
+
+   Contrast notes (WCAG, against white):
+   - blue-600  #1272C9  4.9:1  -> primary buttons, links
+   - blue-700  #1264B0  6.0:1  -> deep blue
+   - emerald-600 #0E8456 ~4.9:1 -> success buttons / positive text
+   - slate-500 #5F6E85  5.2:1  -> secondary text (brief's #718096 is 4.0:1)
+   - slate-900 #172B4D 14.1:1  -> primary text
    ========================================================= */
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@theme {
+
+    /* ---------- Neutrals (cool, restrained) ---------- */
+    --color-slate-50: #f5f8fc;
+    --color-slate-100: #edf2f8;
+    --color-slate-200: #e5eaf1;
+    --color-slate-300: #ccd6e3;
+    --color-slate-400: #6b7b93;
+    --color-slate-500: #5f6e85;
+    --color-slate-600: #4a5a73;
+    --color-slate-700: #34435f;
+    --color-slate-800: #243553;
+    --color-slate-900: #172b4d;
+    --color-slate-950: #0f1f3a;
+
+    /* ---------- Brand blue ---------- */
+    --color-blue-50: #eaf5ff;
+    --color-blue-100: #d6ebfd;
+    --color-blue-200: #b3d9fb;
+    --color-blue-300: #80bef6;
+    --color-blue-400: #4aa3f0;
+    --color-blue-500: #1688e8;
+    --color-blue-600: #1272c9;
+    --color-blue-700: #1264b0;
+    --color-blue-800: #0f5290;
+    --color-blue-900: #0d3f70;
+    --color-blue-950: #0a2c50;
+
+    /* ---------- Brand green ---------- */
+    --color-emerald-50: #e9f8f0;
+    --color-emerald-100: #d3f1e2;
+    --color-emerald-200: #a9e3c6;
+    --color-emerald-300: #72cfa4;
+    --color-emerald-400: #3bb985;
+    --color-emerald-500: #16a36a;
+    --color-emerald-600: #0e8456;
+    --color-emerald-700: #0b7a4e;
+    --color-emerald-800: #09603d;
+    --color-emerald-900: #07482e;
+    --color-emerald-950: #042f1e;
+
+    /* ---------- Error ---------- */
+    --color-red-500: #dc4545;
+    --color-red-600: #c93636;
+    --color-red-700: #a92c2c;
+
+    /* ---------- Accent hues folded into the brand blue ----------
+       The legacy screens used purple / violet / indigo / teal for icon
+       tints. They are mapped to the brand blue so the product reads
+       as one calm palette. */
+    --color-indigo-50: #eaf5ff;
+    --color-indigo-100: #d6ebfd;
+    --color-indigo-500: #1688e8;
+    --color-indigo-600: #1272c9;
+    --color-purple-50: #eaf5ff;
+    --color-purple-100: #d6ebfd;
+    --color-purple-200: #b3d9fb;
+    --color-purple-500: #1688e8;
+    --color-purple-600: #1272c9;
+    --color-purple-700: #1264b0;
+    --color-violet-50: #eaf5ff;
+    --color-violet-100: #d6ebfd;
+    --color-violet-200: #b3d9fb;
+    --color-violet-500: #1688e8;
+    --color-violet-600: #1272c9;
+    --color-teal-50: #e9f8f0;
+    --color-teal-600: #0e8456;
+
+    /* ---------- Semantic tokens (use these in new code) ---------- */
+    --color-brand: #1688e8;
+    --color-brand-strong: #1264b0;
+    --color-brand-soft: #eaf5ff;
+    --color-positive: #0b7a4e;
+    --color-positive-soft: #e9f8f0;
+    --color-negative: #c93636;
+    --color-negative-soft: #fdecec;
+    --color-caution: #b45309;
+    --color-caution-soft: #fff6e5;
+    --color-page: #f5f8fc;
+    --color-surface: #ffffff;
+    --color-line: #e5eaf1;
+    --color-ink: #172b4d;
+    --color-ink-soft: #5f6e85;
+
+    /* ---------- Radius / elevation ---------- */
+    --shadow-card: 0 1px 2px rgba(23, 43, 77, 0.04), 0 4px 16px rgba(23, 43, 77, 0.05);
+    --shadow-pop: 0 12px 32px rgba(23, 43, 77, 0.12);
 }
 
 
 /* =========================================================
-   2. ROOT VARIABLES
-   Centralized colors make the entire application consistent.
+   2. ROOT VARIABLES (kept for existing references)
    ========================================================= */
 
 :root {
-    /* ---------- Brand Colors ---------- */
+    --primary: #1272c9;
+    --primary-dark: #0f5290;
+    --primary-light: #d6ebfd;
 
-    --primary: #2563eb;
-    --primary-dark: #1e3a8a;
-    --primary-light: #dbeafe;
-
-    /* ---------- Background Colors ---------- */
-
-    --background: #f8fafc;
+    --background: #f5f8fc;
     --surface: #ffffff;
-    --surface-soft: #f1f5f9;
+    --surface-soft: #edf2f8;
 
-    /* ---------- Text Colors ---------- */
+    --text-primary: #172b4d;
+    --text-secondary: #5f6e85;
+    --text-muted: #6b7b93;
 
-    --text-primary: #0f172a;
-    --text-secondary: #64748b;
-    --text-muted: #94a3b8;
+    --border: #e5eaf1;
+    --border-light: #edf2f8;
 
-    /* ---------- Border Colors ---------- */
-
-    --border: #e2e8f0;
-    --border-light: #f1f5f9;
-
-    /* ---------- Status Colors ---------- */
-
-    --success: #16a34a;
-    --success-light: #dcfce7;
-
-    --warning: #d97706;
-    --warning-light: #fef3c7;
-
-    --danger: #dc2626;
-    --danger-light: #fee2e2;
-
-    --info: #2563eb;
-    --info-light: #dbeafe;
-
-    /* ---------- Radius ---------- */
+    --success: #0b7a4e;
+    --success-light: #e9f8f0;
+    --warning: #b45309;
+    --warning-light: #fff6e5;
+    --danger: #c93636;
+    --danger-light: #fdecec;
+    --info: #1272c9;
+    --info-light: #eaf5ff;
 
     --radius-sm: 6px;
     --radius-md: 10px;
     --radius-lg: 14px;
     --radius-xl: 18px;
 
-    /* ---------- Shadows ---------- */
-
-    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-
-    --shadow-md:
-        0 4px 12px rgba(15, 23, 42, 0.08);
-
-    --shadow-lg:
-        0 10px 30px rgba(15, 23, 42, 0.10);
+    --shadow-sm: 0 1px 2px rgba(23, 43, 77, 0.05);
+    --shadow-md: 0 4px 12px rgba(23, 43, 77, 0.07);
+    --shadow-lg: 0 10px 30px rgba(23, 43, 77, 0.10);
 }
 
 
 /* =========================================================
-   3. HTML
-   Smooth scrolling for navigation and page transitions.
+   3. BASE
+   NOTE: the previous file had an un-layered `* { margin:0; padding:0 }`
+   reset. Un-layered CSS beats Tailwind's layered utilities, so it
+   silently disabled every p-*, px-*, m-* and gap-adjacent spacing class
+   in the app. Tailwind's preflight already resets margins/padding, so
+   the override is removed and the spacing classes already written in
+   the pages now take effect.
    ========================================================= */
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
-
-
-/* =========================================================
-   4. BODY
-   Global background, text color and font.
-   ========================================================= */
 
 body {
     min-width: 320px;
@@ -109,20 +180,14 @@ body {
         "Segoe UI",
         sans-serif;
 
-    /* Improves text rendering on modern browsers. */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 
-    /* Prevents accidental horizontal scrolling. */
+    /* Amounts line up in columns and lists. */
+    font-variant-numeric: tabular-nums;
+
     overflow-x: hidden;
 }
-
-
-/* =========================================================
-   5. FORM ELEMENTS
-   Makes inputs, buttons and other form elements inherit
-   the application's typography.
-   ========================================================= */
 
 button,
 input,
@@ -130,12 +195,6 @@ textarea,
 select {
     font: inherit;
 }
-
-
-/* =========================================================
-   6. BUTTONS
-   Basic cursor behavior.
-   ========================================================= */
 
 button {
     cursor: pointer;
@@ -147,57 +206,37 @@ button:disabled {
 
 
 /* =========================================================
-   7. INPUT FOCUS
-   Gives keyboard users a clear focus indicator.
+   4. FOCUS
+   Visible keyboard focus on every interactive element.
    ========================================================= */
 
-input:focus,
-textarea:focus,
-select:focus,
-button:focus-visible {
-    outline: 2px solid var(--primary);
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-blue-500);
     outline-offset: 2px;
 }
 
-
-/* =========================================================
-   8. TEXT SELECTION
-   Uses the Bank Ledger primary color.
-   ========================================================= */
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 2px solid var(--color-blue-500);
+    outline-offset: 1px;
+}
 
 ::selection {
     background: var(--primary-light);
     color: var(--primary-dark);
 }
 
-
-/* =========================================================
-   9. LINKS
-   Smooth color transition for links.
-   ========================================================= */
-
 a {
     color: inherit;
     text-decoration: none;
 }
-
-
-/* =========================================================
-   10. IMAGES
-   Prevents images from overflowing their containers.
-   ========================================================= */
 
 img {
     max-width: 100%;
     height: auto;
     display: block;
 }
-
-
-/* =========================================================
-   11. TABLES
-   Helps tables behave better on smaller screens.
-   ========================================================= */
 
 table {
     width: 100%;
@@ -206,8 +245,7 @@ table {
 
 
 /* =========================================================
-   12. SCROLLBAR
-   Clean and subtle scrollbar for desktop users.
+   5. SCROLLBAR
    ========================================================= */
 
 ::-webkit-scrollbar {
@@ -220,22 +258,37 @@ table {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
+    background: var(--color-slate-300);
     border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+    background: var(--color-slate-400);
 }
 
 
 /* =========================================================
-   13. RESPONSIVE BASE SETTINGS
-   These do not redesign individual pages.
-   Page-specific responsive layouts will be handled later.
+   6. REDUCED MOTION
    ========================================================= */
 
-/* ---------- Mobile ---------- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =========================================================
+   7. RESPONSIVE BASE
+   ========================================================= */
 
 @media (max-width: 640px) {
     body {
@@ -243,17 +296,11 @@ table {
     }
 }
 
-
-/* ---------- Tablet ---------- */
-
 @media (min-width: 641px) and (max-width: 1024px) {
     body {
         font-size: 15px;
     }
 }
-
-
-/* ---------- Laptop / Desktop ---------- */
 
 @media (min-width: 1025px) {
     body {
